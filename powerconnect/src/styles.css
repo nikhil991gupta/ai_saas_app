@@ -1,0 +1,109 @@
+/* You can add global styles to this file, and also import other style files */
+html { height: 100%; }
+:root {
+  --pc-bg: 18 18 22;
+  --pc-fg: 245 245 255;
+  --pc-muted: 180 184 200;
+  --pc-primary: 126 34 206; /* #7e22ce */
+  --pc-secondary: 34 211 238; /* #22d3ee */
+  --pc-success: 34 197 94;
+  --pc-error: 239 68 68;
+  --pc-warning: 250 204 21;
+  --pc-radius: 16px;
+  --pc-shadow: 0 10px 30px rgba(0,0,0,.35);
+  --pc-glass: rgba(255,255,255,.08);
+  --pc-border: rgba(255,255,255,.15);
+  --pc-grad: linear-gradient(135deg, rgb(var(--pc-primary)), rgb(var(--pc-secondary)));
+  --pc-font-scale: clamp(14px, 1.2vw, 18px);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: rgb(var(--pc-fg));
+  background:
+    radial-gradient(60vw 60vw at -10% -10%, rgba(126,34,206,.25), transparent 60%),
+    radial-gradient(60vw 60vw at 110% 110%, rgba(34,211,238,.25), transparent 60%),
+    rgb(var(--pc-bg));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: var(--pc-font-scale);
+}
+
+.glass {
+  background: var(--pc-glass);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  box-shadow: var(--pc-shadow);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--pc-grad);
+  border-radius: 25px;
+  padding: 12px 24px;
+  color: white;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+.btn:hover { transform: scale(1.05); filter: brightness(1.05); }
+.btn:active { transform: scale(0.98); }
+
+.card {
+  padding: 16px;
+  border-radius: var(--pc-radius);
+  border: 1px solid var(--pc-border);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  box-shadow: var(--pc-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.kpi { display:flex; flex-direction:column; gap:6px; }
+.kpi .label { color: rgb(var(--pc-muted)); font-weight: 600; }
+.kpi .value { font-size: clamp(20px, 4vw, 36px); font-weight: 800; }
+
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast-item { padding: 12px 16px; border-radius: 12px; color: white; box-shadow: var(--pc-shadow); }
+.toast-success { background: rgba(var(--pc-success), .9); }
+.toast-error { background: rgba(var(--pc-error), .9); }
+.toast-warning { background: rgba(var(--pc-warning), .95); color: #111; }
+.toast-info { background: rgba(59,130,246,.9); }
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; position: sticky; top: 0; z-index: 1000;
+}
+.nav .brand { font-weight: 900; letter-spacing: .5px; }
+.nav .actions { display: flex; gap: 8px; align-items: center; }
+
+.sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; padding: 16px; }
+.content { margin-left: 260px; padding: 16px; }
+
+@media (max-width: 900px) {
+  .sidebar { position: fixed; inset: 0 40% 0 0; width: auto; }
+  .content { margin-left: 0; padding: 12px; }
+}
+
+/* Print styles for receipts */
+@media print {
+  body { background: white; color: black; }
+  .no-print { display: none !important; }
+}
